@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Documentation Parser</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 Smart Documentation Parser</h1>
+
+        <p class="description">
+            Данный сервис предназначен для <strong>автоматического получения и обработки документации</strong>
+            с внешних веб-ресурсов. Пользователь указывает URL-адрес, а сервер самостоятельно загружает
+            содержимое страницы и подготавливает его для дальнейшего анализа — например, для использования
+            в системах искусственного интеллекта (RAG-пайплайны).
+        </p>
+
+        <form id="parseForm">
+            <div class="form-group">
+                <input
+                    type="text"
+                    name="url"
+                    id="urlInput"
+                    placeholder="https://docs.example.com/getting-started"
+                    required
+                >
+                <button type="submit">Parse</button>
+            </div>
+        </form>
+
+        <div id="result" class="result" style="display: none;">
+            <pre id="resultContent"></pre>
+            <div id="downloadSection" style="display: none; margin-top: 15px; text-align: center;">
+                <a id="downloadBtn" href="#" class="download-btn">⬇ Скачать документ</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>⚠️ Проект носит учебный характер. Демонстрирует уязвимость SSRF и методы её устранения.</p>
+        </div>
+    </div>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
